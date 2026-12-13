@@ -93,6 +93,24 @@ fn mdx_esm() -> Result<(), message::Message> {
     );
 
     assert_eq!(
+        to_html_with_options("a\n<b />\nexport var c = 1\n\nd", &swc)?,
+        "<p>a</p>\n<p>d</p>",
+        "should support import/exports right after jsx (flow) after a paragraph"
+    );
+
+    assert_eq!(
+        to_html_with_options("<a>\nb\n</a>\nexport var c = 1\n\nd", &swc)?,
+        "<p>b</p>\n<p>d</p>",
+        "should support import/exports right after jsx (flow) around a paragraph"
+    );
+
+    assert_eq!(
+        to_html_with_options("a\n{b}\nexport var c = 1\n\nd", &swc)?,
+        "<p>a</p>\n<p>d</p>",
+        "should support import/exports right after an expression (flow) after a paragraph"
+    );
+
+    assert_eq!(
         to_html_with_options("import a", &swc)
             .err()
             .unwrap()

@@ -144,6 +144,8 @@ pub fn end(tokenizer: &mut Tokenizer) -> State {
     match tokenizer.current {
         None | Some(b'\n') => {
             reset(tokenizer);
+            // Feel free to interrupt.
+            tokenizer.interrupt = false;
             State::Ok
         }
         // Tag.

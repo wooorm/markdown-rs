@@ -162,6 +162,12 @@ fn mdx_expression_flow_agnostic() -> Result<(), message::Message> {
         "should support indent in `MdxFlowExpression` in mdast"
     );
 
+    assert_eq!(
+        to_html_with_options("a\n{b}\n2. c", &mdx)?,
+        "<p>a</p>\n<ol start=\"2\">\n<li>c</li>\n</ol>",
+        "should support a list that cannot interrupt a paragraph right after an expression"
+    );
+
     Ok(())
 }
 
