@@ -23,6 +23,9 @@ impl fmt::Display for Message {
     }
 }
 
+#[cfg(feature = "std")]
+impl std::error::Error for Message {}
+
 /// Somewhere.
 #[derive(Clone, Debug, PartialEq)]
 pub enum Place {
