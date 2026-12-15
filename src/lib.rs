@@ -21,6 +21,8 @@
 //!   you can show logs with `RUST_LOG=debug`
 //! * **`serde`**
 //!   — enable serde to serialize ASTs and configuration (includes `dep:serde`)
+//! * **`std`**
+//!   — implement `std::error::Error` for [`message::Message`]
 
 #![no_std]
 #![deny(clippy::pedantic)]
@@ -34,6 +36,8 @@
 )]
 
 extern crate alloc;
+#[cfg(feature = "std")]
+extern crate std;
 mod configuration;
 mod construct;
 mod event;

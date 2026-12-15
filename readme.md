@@ -103,6 +103,9 @@ install with `cargo`:
 cargo add markdown
 ```
 
+Enable the optional `std` feature to use `markdown::message::Message` with
+`Box<dyn std::error::Error>`.
+
 ## Use
 
 ```rs
